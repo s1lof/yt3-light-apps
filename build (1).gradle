@@ -1,0 +1,40 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.yt3.light'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.yt3.light.base'
+        minSdk 23
+        targetSdk 28
+        versionCode 1
+        versionName '1.0'
+    }
+
+    flavorDimensions += 'service'
+    productFlavors {
+        youtube {
+            dimension 'service'
+            applicationId 'com.yt3.light.youtube'
+            resValue 'string', 'app_name', 'YouTube Lite'
+            buildConfigField 'String', 'START_URL', '"https://m.youtube.com/"'
+            buildConfigField 'String', 'APP_TITLE', '"YouTube"'
+            buildConfigField 'String', 'ACCENT', '"#FF3B30"'
+        }
+        twitch {
+            dimension 'service'
+            applicationId 'com.yt3.light.twitch'
+            resValue 'string', 'app_name', 'Twitch Lite'
+            buildConfigField 'String', 'START_URL', '"https://m.twitch.tv/"'
+            buildConfigField 'String', 'APP_TITLE', '"Twitch"'
+            buildConfigField 'String', 'ACCENT', '"#9147FF"'
+        }
+    }
+
+    buildFeatures { buildConfig true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
